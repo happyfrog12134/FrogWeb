@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FROG ARCADE // Next-Gen Web Gaming</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Grid & Glow -->
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">◈</span>
+      <span>FROG<span class="accent">ARCADE</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#games">Games</a>
+      <a href="browser.html">Frog Browser</a>
+      <a href="#features">Tech</a>
+      <a href="browser.html" class="btn-outline">Launch Web</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span> SYSTEM ONLINE // V1.2
+      </div>
+      <h1>LEAP INTO THE <br /><span class="gradient-text">DIGITAL VOID</span></h1>
+      <p class="hero-sub">
+        Zero-latency browser gaming engineered for speed. Instant play, open-source builds, and built-in Frog Web navigation.
+      </p>
+      <div class="hero-actions">
+        <a href="#games" class="btn-primary">Play Games</a>
+        <a href="browser.html" class="btn-secondary">Open Frog Browser</a>
+      </div>
+    </section>
+
+    <!-- Dynamic 20-Game Grid -->
+    <section id="games" class="section">
+      <div class="section-header">
+        <h2>FEATURED <span class="accent">MODULES</span></h2>
+        <span class="tag" id="game-count">00 TITLES LOADED</span>
+      </div>
+
+      <div class="game-grid" id="game-grid"></div>
+    </section>
+
+    <!-- Platform Highlights -->
+    <section id="features" class="section stats-bar">
+      <div class="stat-box">
+        <span class="stat-num">60+ FPS</span>
+        <span class="stat-label">WebGL & Canvas Ready</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">0 MB</span>
+        <span class="stat-label">No Downloads Required</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">WEB 3.0</span>
+        <span class="stat-label">Integrated Frog Browser</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 FROG ARCADE // Hosted on GitHub Pages</p>
+  </footer>
+
+  <!-- Game Loader Script -->
+  <script>
+    // Replace the URLs below with your forked GitHub Pages game links!
+    const games = [
+      { title: "CYBER HOPPER", genre: "ACTION", desc: "Dodge high-speed neon traffic.", url: "https://github.io" },
+      { title: "LILYPAD MATRIX", genre: "PUZZLE", desc: "Solve quantum grid circuits.", url: "https://github.io" },
+      { title: "TOXIC ORBIT", genre: "SHOOTER", desc: "Zero-gravity arena combat.", url: "https://github.io" },
+      { title: "CROAK SYNTH", genre: "RHYTHM", desc: "Jump to procedural basslines.", url: "https://github.io" }
+      // Add up to 20 games by copying the line above and adding a comma!
+    ];
+
+    const grid = document.getElementById("game-grid");
+    const counter = document.getElementById("game-count");
+
+    counter.textContent = `${String(games.length).padStart(2, "0")} TITLES LOADED`;
+
+    games.forEach((game, index) => {
+      const bannerNum = (index % 4) + 1;
+      grid.innerHTML += `
+        <article class="game-card">
+          <div class="card-banner banner-${bannerNum}">
+            <span class="badge">${game.genre}</span>
+          </div>
+          <div class="card-body">
+            <h3>${game.title}</h3>
+            <p>${game.desc}</p>
+            <a href="${game.url}" class="play-link">INITIALIZE <span>→</span></a>
+          </div>
+        </article>
+      `;
+    });
+  </script>
+</body>
+</html>
