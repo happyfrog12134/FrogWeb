@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FROG ARCADE // Next-Gen Web Gaming</title>
+  <title>FROG WEB // Futuristic Web Portal</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Built-in Frog Browser Styles */
@@ -90,7 +90,7 @@
     }
     .web-frame {
       width: 100%;
-      height: 520px;
+      height: 580px;
       border: none;
       background: #ffffff;
       display: block;
@@ -111,11 +111,10 @@
   <header class="navbar">
     <a href="#" class="logo">
       <span class="logo-icon">◈</span>
-      <span>FROG<span class="accent">ARCADE</span></span>
+      <span>FROG<span class="accent">WEB</span></span>
     </a>
     <nav class="nav-links">
-      <a href="#frog-browser">Frog Browser</a>
-      <a href="#games">Games</a>
+      <a href="#frog-browser">Browser</a>
       <a href="#features">Tech</a>
     </nav>
   </header>
@@ -124,15 +123,15 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="status-pill">
-        <span class="pulse-dot"></span> SYSTEM ONLINE // V2.1
+        <span class="pulse-dot"></span> SYSTEM ONLINE // V2.2
       </div>
       <h1>LEAP INTO THE <br /><span class="gradient-text">DIGITAL VOID</span></h1>
       <p class="hero-sub">
-        Zero-latency browser gaming engineered for speed, with built-in Frog Web navigation and fullscreen mode.
+        Sleek, zero-install web navigation engineered for speed with built-in fullscreen portal mode.
       </p>
       <div class="hero-actions">
-        <a href="#frog-browser" class="btn-primary">Use Frog Browser</a>
-        <a href="#games" class="btn-secondary">Browse Games</a>
+        <a href="#frog-browser" class="btn-primary">Launch Browser</a>
+        <button class="btn-secondary" onclick="toggleFullscreen()" style="cursor:pointer;">⛶ Go Fullscreen</button>
       </div>
     </section>
 
@@ -170,20 +169,11 @@
       </div>
     </section>
 
-    <!-- Dynamic Game Grid -->
-    <section id="games" class="section">
-      <div class="section-header">
-        <h2>FEATURED <span class="accent">MODULES</span></h2>
-        <span class="tag" id="game-count">00 TITLES LOADED</span>
-      </div>
-      <div class="game-grid" id="game-grid"></div>
-    </section>
-
     <!-- Platform Highlights -->
     <section id="features" class="section stats-bar">
       <div class="stat-box">
-        <span class="stat-num">60+ FPS</span>
-        <span class="stat-label">WebGL & Canvas Ready</span>
+        <span class="stat-num">INSTANT</span>
+        <span class="stat-label">Direct URL Portal</span>
       </div>
       <div class="stat-box">
         <span class="stat-num">0 MB</span>
@@ -197,11 +187,10 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 FROG ARCADE // Hosted on GitHub Pages</p>
+    <p>© 2026 FROG WEB // Hosted on GitHub Pages</p>
   </footer>
 
   <script>
-    // Frog Browser Logic
     const frame = document.getElementById("webFrame");
     const input = document.getElementById("urlInput");
 
@@ -243,34 +232,7 @@
       const targetUrl = formatUrl(input.value);
       if (targetUrl) window.open(targetUrl, "_blank", "noopener");
     }
-
-    // 20-Game Loader Logic
-    const games = [
-      { title: "CYBER HOPPER", genre: "ACTION", desc: "Dodge high-speed neon traffic.", url: "https://github.io" },
-      { title: "LILYPAD MATRIX", genre: "PUZZLE", desc: "Solve quantum grid circuits.", url: "https://github.io" },
-      { title: "TOXIC ORBIT", genre: "SHOOTER", desc: "Zero-gravity arena combat.", url: "https://github.io" },
-      { title: "CROAK SYNTH", genre: "RHYTHM", desc: "Jump to procedural basslines.", url: "https://github.io" }
-    ];
-
-    const grid = document.getElementById("game-grid");
-    const counter = document.getElementById("game-count");
-    counter.textContent = `${String(games.length).padStart(2, "0")} TITLES LOADED`;
-
-    games.forEach((game, index) => {
-      const bannerNum = (index % 4) + 1;
-      grid.innerHTML += `
-        <article class="game-card">
-          <div class="card-banner banner-${bannerNum}">
-            <span class="badge">${game.genre}</span>
-          </div>
-          <div class="card-body">
-            <h3>${game.title}</h3>
-            <p>${game.desc}</p>
-            <a href="#frog-browser" onclick="loadSite('${game.url}')" class="play-link">PLAY IN BROWSER <span>→</span></a>
-          </div>
-        </article>
-      `;
-    });
   </script>
 </body>
 </html>
+
